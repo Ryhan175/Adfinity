@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Ad Targeting Works</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: black;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* ================= GATE ================= */
+    .gate {
+      position: fixed;
+      inset: 0;
+      background: black;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .gate-box {
+      background: white;
+      color: black;
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 600px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .gate-box h2 {
+      margin-bottom: 10px;
+    }
+
+    .gate-box p {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .gate-box button {
+      width: 100%;
+      padding: 12px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    /* ================= ADS ================= */
+    .ads {
+      width: 230px;
+      background: #1b1b1b;
+      color: white;
+      padding: 12px;
+    }
+
+    .ads h4 {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .real-ad-slot {
+      background: #2b2b2b;
+      height: 250px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #888;
+      font-size: 13px;
+    }
+
+    /* ================= MAIN ================= */
+    .content {
+      flex: 1;
+      background: white;
+      margin: 20px;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    nav a {
+      cursor: pointer;
+      text-decoration: underline;
+      color: black;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .educational-tag {
+      background: #eee;
+      padding: 8px;
+      font-size: 13px;
+      border-left: 4px solid black;
+      margin-bottom: 15px;
+    }
+
+    select, button, textarea, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .sim-ad {
+      background: #f2f2f2;
+      padding: 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .confidence {
+      font-size: 12px;
+      color: #005f9e;
+    }
+
+    .why {
+      font-size: 12px;
+      color: #555;
+    }
+
+    .comment {
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .contact-box {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (min-width: 768px) {
+      .ads { order: 1; }
+      .content { order: 2; }
+    }
+
+    @media (max-width: 767px) {
+      .content { order: 1; }
+      .ads {
+        order: 2;
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ================= GATE ================= -->
+<div class="gate" id="gate">
+  <div class="gate-box">
+    <h2>Disclaimer & Privacy Policy</h2>
+
+    <p><strong>Disclaimer:</strong><br>
+      This website does NOT access your Google account, browsing history,
+      or real advertising profile. All ads shown in the main content area
+      are simulated for educational purposes only.
+    </p>
+
+    <p><strong>Privacy Policy:</strong><br>
+      This website stores limited information locally using cookies.
+      No personal data is sent to any server.
+      Sponsored ads may be provided by third-party ad networks.
+    </p>
+
+    <button onclick="acceptAll()">I have read and agree</button>
+  </div>
+</div>
+
+<!-- ================= ADS ================= -->
+<div class="ads">
+  <h4>Sponsored Ads</h4>
+  <div class="real-ad-slot">AdSense Slot</div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div class="content">
+
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('privacy')">Privacy</a>
+    <a onclick="showPage('comments')">Feedback</a>
+    <a onclick="showPage('contact')">Contact</a>
+  </nav>
+
+  <!-- HOME -->
+  <div class="page active" id="home">
+    <h1>How Ad Targeting Works</h1>
+
+    <div class="educational-tag">
+      Educational simulation — not real Google ads or targeting data
+    </div>
+
+    <select id="interest">
+      <option value="">Select an interest</option>
+      <option value="gaming">Gaming</option>
+      <option value="tech">Technology</option>
+      <option value="fitness">Fitness</option>
+      <option value="finance">Finance</option>
+      <option value="travel">Travel</option>
+    </select>
+
+    <button onclick="saveInterest()">Show simulated ads</button>
+
+    <div id="simAds"></div>
+  </div>
+
+  <!-- PRIVACY -->
+  <div class="page" id="privacy">
+    <h2>Privacy Policy</h2>
+    <p>
+      This website uses cookies to store preferences and disclaimer acceptance.
+      No personal data is collected or transmitted.
+    </p>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="page" id="comments">
+    <h2>Support & Feedback</h2>
+
+    <input id="name" placeholder="Your name (optional)">
+    <textarea id="message" placeholder="Your feedback or support message"></textarea>
+    <button onclick="addComment()">Submit</button>
+
+    <div id="commentList"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="page" id="contact">
+    <h2>Contact</h2>
+
+    <div class="contact-box">
+      <p>
+        If you have questions, business inquiries, or need support,
+        you can contact us at:
+      </p>
+
+      <p>
+        📧 <strong>Email:</strong><br>
+        <a href="mailto:Adfinity89@gmail.com">
+          Adfinity89@gmail.com
+        </a>
+      </p>
+
+      <p>
+        We aim to respond as soon as possible.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const adData = {
+    gaming: "🎮 New mobile games releasing soon",
+    tech: "📱 AI-powered productivity tools",
+    fitness: "💪 Home workout subscriptions",
+    finance: "📈 Investment learning platforms",
+    travel: "✈️ Discount flight alerts"
+  };
+
+  function confidence() {
+    return Math.floor(65 + Math.random() * 30);
+  }
+
+  function setCookie(name, value, days) {
+    const d = new Date();
+    d.setTime(d.getTime() + days * 86400000);
+    document.cookie = `${name}=${value};expires=${d.toUTCString()};path=/`;
+  }
+
+  function getCookie(name) {
+    return document.cookie.split("; ").find(c => c.startsWith(name + "="))?.split("=")[1];
+  }
+
+  function acceptAll() {
+    setCookie("acceptedAll", "true", 365);
+    document.getElementById("gate").style.display = "none";
+  }
+
+  function saveInterest() {
+    const interest = document.getElementById("interest").value;
+    if (!interest) return;
+
+    setCookie("interest", interest, 30);
+
+    document.getElementById("simAds").innerHTML = `
+      <div class="sim-ad">
+        ${adData[interest]}
+        <div class="confidence">
+          Google might estimate interest at ${confidence()}%
+        </div>
+        <div class="why">
+          Why am I seeing this? You selected "${interest}"
+        </div>
+      </div>
+    `;
+  }
+
+  function showPage(id) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
+  function addComment() {
+    const name = document.getElementById("name").value || "Anonymous";
+    const msg = document.getElementById("message").value;
+    if (!msg) return;
+
+    document.getElementById("commentList").innerHTML += `
+      <div class="comment"><strong>${name}:</strong> ${msg}</div>
+    `;
+    document.getElementById("message").value = "";
+  }
+
+  if (getCookie("acceptedAll") === "true") {
+    document.getElementById("gate").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
